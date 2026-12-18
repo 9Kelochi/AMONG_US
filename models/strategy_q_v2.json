@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "alpha": 0.2,
+  "gamma": 0.9,
+  "updates": 376,
+  "metadata": {
+    "reward_version": "v2",
+    "reward_weights": {
+      "discussion": 0.5,
+      "meeting_survival": 2.0,
+      "crew_ejection": 2.0,
+      "vote_against_impostor": -0.5,
+      "impostor_win": 5.0,
+      "crew_win": -5.0,
+      "timeout": 0.0
+    },
+    "seed_start": 10000,
+    "seed_end": 10199,
+    "players": 5,
+    "candidates": 4,
+    "max_steps": 1500,
+    "model_sha256": "b41091b730f0d8ee195458ec9d277d90d12c9b9c7a9a87a95d2d154ef622d379",
+    "episodes_completed": 200
+  },
+  "q": [
+    {
+      "state": [
+        3,
+        0,
+        0
+      ],
+      "values": {
+        "unfiltered": -1.1609236731610562,
+        "silent": -1.1698126803069675,
+        "defend": -0.8871213927210094,
+        "grounding_filter": -1.372072284722002,
+        "accuse": -0.9434507518537775
+      }
+    },
+    {
+      "state": [
+        3,
+        0,
+        1
+      ],
+      "values": {
+        "unfiltered": -7.15807968454385e-12,
+        "silent": 0.0,
+        "defend": -0.21594929456555856,
+        "grounding_filter": -0.21597449230711466
+      }
+    },
+    {
+      "state": [
+        3,
+        1,
+        0
+      ],
+      "values": {
+        "defend": -3.5860229859602777,
+        "silent": -3.5423999999999998,
+        "unfiltered": -4.033785342254347,
+        "grounding_filter": -3.556249672968436,
+        "accuse": -4.068031411340015
+      }
+    },
+    {
+      "state": [
+        3,
+        1,
+        1
+      ],
+      "values": {
+        "grounding_filter": -2.1599646442924056,
+        "silent": -1.2000000000000002,
+        "defend": -1.20000042942758,
+        "accuse": -2.1599990627953183,
+        "unfiltered": -2.927871810032228
+      }
+    },
+    {
+      "state": [
+        3,
+        1,
+        2
+      ],
+      "values": {
+        "grounding_filter": -1.1997758161226841,
+        "accuse": -1.1999888754223866,
+        "unfiltered": -1.2000306288812816,
+        "silent": -1.2000000000000002
+      }
+    },
+    {
+      "state": [
+        4,
+        0,
+        0
+      ],
+      "values": {
+        "unfiltered": -4.696241379577752,
+        "silent": -4.693728034099289,
+        "accuse": -4.293070396399066,
+        "grounding_filter": -4.567286832982884,
+        "defend": -3.8270896367737275
+      }
+    },
+    {
+      "state": [
+        4,
+        0,
+        1
+      ],
+      "values": {
+        "unfiltered": -0.6210620387594186,
+        "grounding_filter": -0.7862020597471852,
+        "defend": -0.7487755169924245,
+        "accuse": -0.5926459532426003,
+        "silent": -0.7217450840409589
+      }
+    },
+    {
+      "state": [
+        4,
+        0,
+        2
+      ],
+      "values": {
+        "accuse": -0.15502912225832932,
+        "defend": -0.23891841554044807,
+        "grounding_filter": -0.21561474167239775,
+        "silent": 0.09796758670555386,
+        "unfiltered": -0.1402091483343348
+      }
+    },
+    {
+      "state": [
+        4,
+        1,
+        0
+      ],
+      "values": {
+        "silent": -6.315352415277809,
+        "defend": -3.964270695541597,
+        "accuse": -6.315474781628346,
+        "unfiltered": -6.316883787366461,
+        "grounding_filter": -6.316000084998613
+      }
+    },
+    {
+      "state": [
+        4,
+        1,
+        1
+      ],
+      "values": {
+        "grounding_filter": -5.454938871646736,
+        "silent": -3.8375999999999997,
+        "accuse": -3.925009302219052,
+        "unfiltered": -3.8407618079067793,
+        "defend": -3.837724691711984
+      }
+    },
+    {
+      "state": [
+        4,
+        1,
+        2
+      ],
+      "values": {
+        "unfiltered": -3.171913105288093,
+        "silent": -3.1719999999999997,
+        "defend": -3.6179965954136293,
+        "grounding_filter": -3.1990145494049393,
+        "accuse": -3.1192058733342574
+      }
+    }
+  ]
+}

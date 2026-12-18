@@ -1,0 +1,19 @@
+test_memory (test_agents.Tests.test_memory) ... ok
+test_protocol (test_agents.Tests.test_protocol) ... ok
+test_real_network (test_agents.Tests.test_real_network) ... ok
+test_survey (test_agents.Tests.test_survey) ... ok
+test_ejection_is_not_double_charged (test_reward_v2.V2Tests.test_ejection_is_not_double_charged) ... ok
+test_evaluation_frozen (test_reward_v2.V2Tests.test_evaluation_frozen) ... ok
+test_no_voting_snapshot_outside_phase (test_reward_v2.V2Tests.test_no_voting_snapshot_outside_phase) ... ok
+test_rewards (test_reward_v2.V2Tests.test_rewards) ... ok
+test_single_meeting_attribution_and_win (test_reward_v2.V2Tests.test_single_meeting_attribution_and_win) ... ok
+test_eval_frozen (test_strategy.StrategyTests.test_eval_frozen) ... ok
+test_neural_checkpoint (test_strategy.StrategyTests.test_neural_checkpoint) ... ok
+test_pool (test_strategy.StrategyTests.test_pool) ... ok
+test_q (test_strategy.StrategyTests.test_q) ... ok
+test_reward_timing (test_strategy.StrategyTests.test_reward_timing) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.491s
+
+OK

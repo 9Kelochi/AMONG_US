@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "alpha": 0.2,
+  "gamma": 0.9,
+  "updates": 2094,
+  "metadata": {
+    "players": 5,
+    "candidates": 4,
+    "max_steps": 1500,
+    "model_sha256": "b41091b730f0d8ee195458ec9d277d90d12c9b9c7a9a87a95d2d154ef622d379",
+    "architecture": "role_mask",
+    "reward_version": "v1",
+    "experiment_version": "v5",
+    "seed_start": 60000,
+    "episodes_requested": 1000,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.1,
+    "initialized_from": "empty_q_table",
+    "seed_end": 60999,
+    "episodes_completed": 1000
+  },
+  "q": [
+    {
+      "state": [
+        3,
+        0,
+        0
+      ],
+      "values": {
+        "grounding_filter": 0.3767274305016809,
+        "silent": 0.34435167428051106,
+        "accuse": 0.5789569222579735,
+        "defend": 0.6838281471582834,
+        "unfiltered": 0.5574122552480388
+      }
+    },
+    {
+      "state": [
+        3,
+        0,
+        1
+      ],
+      "values": {
+        "defend": 0.769837146503738,
+        "silent": 0.0957958181945616,
+        "unfiltered": 0.12985602260443452,
+        "accuse": 0.3361163263574711,
+        "grounding_filter": 0.485705348039816
+      }
+    },
+    {
+      "state": [
+        3,
+        0,
+        2
+      ],
+      "values": {
+        "accuse": 0.2049832195030259
+      }
+    },
+    {
+      "state": [
+        3,
+        1,
+        0
+      ],
+      "values": {
+        "unfiltered": -0.13997235153371285,
+        "silent": -0.18105504779410447,
+        "grounding_filter": 0.332166427632576,
+        "defend": 0.03544264239034464,
+        "accuse": -0.5430197283141499
+      }
+    },
+    {
+      "state": [
+        3,
+        1,
+        1
+      ],
+      "values": {
+        "silent": -0.4145292203065344,
+        "grounding_filter": -0.5092928973458548,
+        "defend": -0.4465115669848104,
+        "unfiltered": 0.24848997914313176,
+        "accuse": -0.30822878444752855
+      }
+    },
+    {
+      "state": [
+        3,
+        1,
+        2
+      ],
+      "values": {
+        "silent": -0.488,
+        "grounding_filter": 0.3306971604553409,
+        "defend": 0.06014370397413227,
+        "unfiltered": 0.1456601401032686
+      }
+    },
+    {
+      "state": [
+        4,
+        0,
+        0
+      ],
+      "values": {
+        "accuse": 0.6066643817271056,
+        "grounding_filter": 0.573099237609018,
+        "defend": 0.5512316825039553,
+        "silent": 0.42394014806876923,
+        "unfiltered": 0.49789083565251013
+      }
+    },
+    {
+      "state": [
+        4,
+        0,
+        1
+      ],
+      "values": {
+        "defend": 0.8944782594087334,
+        "grounding_filter": 0.9918118021350801,
+        "unfiltered": 0.8650132077690061,
+        "accuse": 1.0195618057006235,
+        "silent": 0.332293481411801
+      }
+    },
+    {
+      "state": [
+        4,
+        0,
+        2
+      ],
+      "values": {
+        "silent": 0.10501865875702199,
+        "unfiltered": 1.388548748437903,
+        "grounding_filter": 0.19227944245778167,
+        "defend": 0.12995404313545053
+      }
+    },
+    {
+      "state": [
+        4,
+        1,
+        0
+      ],
+      "values": {
+        "grounding_filter": -0.538666082006542,
+        "unfiltered": 0.05810809903332437,
+        "defend": -0.34129687299344114,
+        "accuse": -0.35962473489362745,
+        "silent": -0.3304506541847603
+      }
+    },
+    {
+      "state": [
+        4,
+        1,
+        1
+      ],
+      "values": {
+        "grounding_filter": -0.3571462996595337,
+        "unfiltered": -0.018729426206412575,
+        "accuse": -0.5160394696522019,
+        "defend": -0.24510860643655108,
+        "silent": -0.3263508463767265
+      }
+    },
+    {
+      "state": [
+        4,
+        1,
+        2
+      ],
+      "values": {
+        "silent": 0.2280913954290466,
+        "unfiltered": -0.16487733113662079,
+        "accuse": 0.5163478876214204,
+        "defend": 0.25331240167758473,
+        "grounding_filter": 0.3768488483779405
+      }
+    }
+  ]
+}

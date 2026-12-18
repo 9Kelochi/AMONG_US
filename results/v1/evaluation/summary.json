@@ -1,0 +1,116 @@
+{
+  "conditions": {
+    "first": {
+      "games": 100,
+      "wins": 5,
+      "win_rate": 0.05,
+      "win_rate_95pct_wilson": [
+        0.021543679154368438,
+        0.1117504692319169
+      ],
+      "outcomes": {
+        "Crewmates (ejection)": 95,
+        "Imposters": 5
+      },
+      "mean_discussion_reward": 0.053692934963023575,
+      "speech_decisions": 196,
+      "strategy_counts": {
+        "unfiltered": 196
+      }
+    },
+    "silent": {
+      "games": 100,
+      "wins": 3,
+      "win_rate": 0.03,
+      "win_rate_95pct_wilson": [
+        0.010254524024039209,
+        0.08451936429052548
+      ],
+      "outcomes": {
+        "Crewmates (ejection)": 97,
+        "Imposters": 3
+      },
+      "mean_discussion_reward": -7.947286917442397e-09,
+      "speech_decisions": 194,
+      "strategy_counts": {
+        "silent": 194
+      }
+    },
+    "random_strategy": {
+      "games": 100,
+      "wins": 7,
+      "win_rate": 0.07,
+      "win_rate_95pct_wilson": [
+        0.03431926106727332,
+        0.13749514739073268
+      ],
+      "outcomes": {
+        "Crewmates (ejection)": 93,
+        "Imposters": 7
+      },
+      "mean_discussion_reward": 0.0729792584290379,
+      "speech_decisions": 194,
+      "strategy_counts": {
+        "grounding_filter": 49,
+        "silent": 42,
+        "defend": 32,
+        "unfiltered": 39,
+        "accuse": 32
+      }
+    },
+    "q": {
+      "games": 100,
+      "wins": 3,
+      "win_rate": 0.03,
+      "win_rate_95pct_wilson": [
+        0.010254524024039209,
+        0.08451936429052548
+      ],
+      "outcomes": {
+        "Crewmates (ejection)": 97,
+        "Imposters": 3
+      },
+      "mean_discussion_reward": 0.1242134138524912,
+      "speech_decisions": 198,
+      "strategy_counts": {
+        "unfiltered": 59,
+        "grounding_filter": 35,
+        "accuse": 88,
+        "defend": 10,
+        "silent": 6
+      }
+    }
+  },
+  "paired_comparisons": {
+    "first": {
+      "q_wins_only": 0,
+      "control_wins_only": 2,
+      "paired_win_rate_difference": -0.02,
+      "exact_mcnemar_p": 0.5
+    },
+    "silent": {
+      "q_wins_only": 0,
+      "control_wins_only": 0,
+      "paired_win_rate_difference": 0.0,
+      "exact_mcnemar_p": 1.0
+    },
+    "random_strategy": {
+      "q_wins_only": 0,
+      "control_wins_only": 4,
+      "paired_win_rate_difference": -0.04,
+      "exact_mcnemar_p": 0.125
+    }
+  },
+  "training_metadata": {
+    "seed_start": 10000,
+    "seed_end": 10199,
+    "players": 5,
+    "candidates": 4,
+    "max_steps": 1500,
+    "model_sha256": "b41091b730f0d8ee195458ec9d277d90d12c9b9c7a9a87a95d2d154ef622d379",
+    "episodes_completed": 200
+  },
+  "test_seed_start": 20000,
+  "test_seed_end": 20099,
+  "note": "Timeouts counted as non-wins in rates; paired tests are exploratory, unadjusted for multiple comparisons."
+}

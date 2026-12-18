@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "alpha": 0.2,
+  "gamma": 0.9,
+  "updates": 2062,
+  "metadata": {
+    "players": 5,
+    "candidates": 4,
+    "max_steps": 1500,
+    "model_sha256": "b41091b730f0d8ee195458ec9d277d90d12c9b9c7a9a87a95d2d154ef622d379",
+    "architecture": "grounded",
+    "reward_version": "v1",
+    "experiment_version": "v5",
+    "seed_start": 60000,
+    "episodes_requested": 1000,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.1,
+    "initialized_from": "empty_q_table",
+    "seed_end": 60999,
+    "episodes_completed": 1000
+  },
+  "q": [
+    {
+      "state": [
+        3,
+        0,
+        0
+      ],
+      "values": {
+        "grounding_filter": 1.1396895972809737,
+        "unfiltered": 1.103930960622466,
+        "accuse": 0.9730607760942664,
+        "defend": 1.247459517318369,
+        "silent": 0.7826270620137921
+      }
+    },
+    {
+      "state": [
+        3,
+        0,
+        1
+      ],
+      "values": {
+        "grounding_filter": 1.0521130461628005,
+        "unfiltered": 0.3981345380946403,
+        "silent": 0.4472140033461313,
+        "accuse": 0.6040548794907108,
+        "defend": 0.6399187793146548
+      }
+    },
+    {
+      "state": [
+        3,
+        0,
+        2
+      ],
+      "values": {
+        "unfiltered": 0.07598243888918507,
+        "grounding_filter": 0.4485149587068187,
+        "defend": 0.2701683773021565,
+        "accuse": 0.22567638228964915
+      }
+    },
+    {
+      "state": [
+        3,
+        1,
+        0
+      ],
+      "values": {
+        "unfiltered": 0.298896520452802,
+        "silent": 0.0901911293360958,
+        "defend": 0.3527862395533041,
+        "accuse": 1.2201688853032353,
+        "grounding_filter": -0.027785087848675588
+      }
+    },
+    {
+      "state": [
+        3,
+        1,
+        1
+      ],
+      "values": {
+        "accuse": 1.0425590123804196,
+        "silent": 0.13034553247295072,
+        "defend": 0.14770756113008304,
+        "grounding_filter": -0.026819250792573107,
+        "unfiltered": -0.3539805671886971
+      }
+    },
+    {
+      "state": [
+        3,
+        1,
+        2
+      ],
+      "values": {
+        "grounding_filter": 0.9152117307925167,
+        "defend": -0.2575349157566915,
+        "unfiltered": 0.20461808573024212,
+        "accuse": 0.24615849321760946,
+        "silent": 0.11893872639999992
+      }
+    },
+    {
+      "state": [
+        4,
+        0,
+        0
+      ],
+      "values": {
+        "grounding_filter": 1.4858115584779628,
+        "defend": 1.306107828746061,
+        "silent": 0.956282337338052,
+        "unfiltered": 1.4407383319148275,
+        "accuse": 1.4698848376591869
+      }
+    },
+    {
+      "state": [
+        4,
+        0,
+        1
+      ],
+      "values": {
+        "accuse": 1.7170983003963969,
+        "unfiltered": 1.8205043802034804,
+        "defend": 1.6141355285802506,
+        "grounding_filter": 1.6001823301925486,
+        "silent": 0.8628887667986828
+      }
+    },
+    {
+      "state": [
+        4,
+        0,
+        2
+      ],
+      "values": {
+        "unfiltered": 0.7065116305384718,
+        "grounding_filter": 1.3152472419056365,
+        "accuse": 0.7117034541464834,
+        "defend": 0.6156982729835301,
+        "silent": 0.33247211873984006
+      }
+    },
+    {
+      "state": [
+        4,
+        1,
+        0
+      ],
+      "values": {
+        "accuse": 1.210078473759481,
+        "grounding_filter": 0.3555013939264002,
+        "silent": 0.18840083897607338,
+        "unfiltered": 0.7496421387696135,
+        "defend": -0.621123315247511
+      }
+    },
+    {
+      "state": [
+        4,
+        1,
+        1
+      ],
+      "values": {
+        "unfiltered": -0.4500387886593495,
+        "defend": -0.49162841743682506,
+        "grounding_filter": -0.21639485435353856,
+        "silent": 0.23119334888182178,
+        "accuse": 0.9583281926665544
+      }
+    },
+    {
+      "state": [
+        4,
+        1,
+        2
+      ],
+      "values": {
+        "unfiltered": 0.24098070892866097,
+        "grounding_filter": -0.13179361600239167,
+        "silent": 0.005994112919871397,
+        "defend": 0.1466334976984879,
+        "accuse": 1.0136983762533684
+      }
+    }
+  ]
+}

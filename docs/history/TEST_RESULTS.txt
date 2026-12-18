@@ -1,0 +1,9 @@
+test_memory (test_agents.Tests.test_memory) ... ok
+test_protocol (test_agents.Tests.test_protocol) ... ok
+test_real_network (test_agents.Tests.test_real_network) ... ok
+test_survey (test_agents.Tests.test_survey) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.406s
+
+OK

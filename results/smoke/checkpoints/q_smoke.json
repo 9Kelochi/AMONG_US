@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "alpha": 0.2,
+  "gamma": 0.9,
+  "updates": 8,
+  "metadata": {
+    "seed_start": 10000,
+    "seed_end": 10004,
+    "players": 5,
+    "candidates": 4,
+    "max_steps": 1500,
+    "model_sha256": "b41091b730f0d8ee195458ec9d277d90d12c9b9c7a9a87a95d2d154ef622d379",
+    "episodes_completed": 5
+  },
+  "q": [
+    {
+      "state": [
+        3,
+        0,
+        0
+      ],
+      "values": {
+        "unfiltered": 0.01354099537589566
+      }
+    },
+    {
+      "state": [
+        3,
+        1,
+        0
+      ],
+      "values": {
+        "defend": -0.20286811124705784
+      }
+    },
+    {
+      "state": [
+        4,
+        0,
+        0
+      ],
+      "values": {
+        "unfiltered": 0.009377983041038053,
+        "silent": 0.036000000000000004
+      }
+    },
+    {
+      "state": [
+        4,
+        0,
+        2
+      ],
+      "values": {
+        "accuse": 2.9453560111747382e-06
+      }
+    },
+    {
+      "state": [
+        4,
+        1,
+        0
+      ],
+      "values": {
+        "silent": 0.2,
+        "defend": -0.19999922628273642
+      }
+    },
+    {
+      "state": [
+        4,
+        1,
+        2
+      ],
+      "values": {
+        "unfiltered": -0.2000072890953166
+      }
+    }
+  ]
+}

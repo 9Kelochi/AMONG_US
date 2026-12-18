@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "alpha": 0.2,
+  "gamma": 0.9,
+  "updates": 10,
+  "metadata": {
+    "players": 5,
+    "candidates": 4,
+    "max_steps": 1500,
+    "model_sha256": "b41091b730f0d8ee195458ec9d277d90d12c9b9c7a9a87a95d2d154ef622d379",
+    "architecture": "role_mask",
+    "reward_version": "v1",
+    "experiment_version": "v5",
+    "seed_start": 59000,
+    "episodes_requested": 5,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.1,
+    "initialized_from": "empty_q_table",
+    "seed_end": 59004,
+    "episodes_completed": 5
+  },
+  "q": [
+    {
+      "state": [
+        3,
+        0,
+        0
+      ],
+      "values": {
+        "unfiltered": 0.16308899062508098
+      }
+    },
+    {
+      "state": [
+        3,
+        1,
+        0
+      ],
+      "values": {
+        "defend": 0.16056406875118795
+      }
+    },
+    {
+      "state": [
+        4,
+        0,
+        0
+      ],
+      "values": {
+        "defend": 0.3650649514584835,
+        "silent": 0.0,
+        "unfiltered": 0.1845378705811897
+      }
+    },
+    {
+      "state": [
+        4,
+        1,
+        0
+      ],
+      "values": {
+        "unfiltered": -0.18988390808602962,
+        "accuse": 0.19734972150590063,
+        "defend": 0.18687006030303854
+      }
+    },
+    {
+      "state": [
+        4,
+        1,
+        1
+      ],
+      "values": {
+        "unfiltered": 0.1934010862170017
+      }
+    }
+  ]
+}

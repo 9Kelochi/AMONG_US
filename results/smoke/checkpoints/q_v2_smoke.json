@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "alpha": 0.2,
+  "gamma": 0.9,
+  "updates": 8,
+  "metadata": {
+    "reward_version": "v2",
+    "reward_weights": {
+      "discussion": 0.5,
+      "meeting_survival": 2.0,
+      "crew_ejection": 2.0,
+      "vote_against_impostor": -0.5,
+      "impostor_win": 5.0,
+      "crew_win": -5.0,
+      "timeout": 0.0
+    },
+    "seed_start": 10000,
+    "seed_end": 10004,
+    "players": 5,
+    "candidates": 4,
+    "max_steps": 1500,
+    "model_sha256": "b41091b730f0d8ee195458ec9d277d90d12c9b9c7a9a87a95d2d154ef622d379",
+    "episodes_completed": 5
+  },
+  "q": [
+    {
+      "state": [
+        3,
+        0,
+        0
+      ],
+      "values": {
+        "unfiltered": 0.003385248843973915
+      }
+    },
+    {
+      "state": [
+        3,
+        1,
+        0
+      ],
+      "values": {
+        "defend": -1.2007170278117645
+      }
+    },
+    {
+      "state": [
+        4,
+        0,
+        0
+      ],
+      "values": {
+        "unfiltered": 0.002344495760259513,
+        "silent": 0.30600000000000005
+      }
+    },
+    {
+      "state": [
+        4,
+        0,
+        2
+      ],
+      "values": {
+        "accuse": 7.363390027936846e-07
+      }
+    },
+    {
+      "state": [
+        4,
+        1,
+        0
+      ],
+      "values": {
+        "silent": 1.7000000000000002,
+        "defend": -1.2999998065706841
+      }
+    },
+    {
+      "state": [
+        4,
+        1,
+        2
+      ],
+      "values": {
+        "unfiltered": -1.3000018222738292
+      }
+    }
+  ]
+}

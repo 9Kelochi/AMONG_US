@@ -1,0 +1,11 @@
+{
+  "logs_seen": 8720,
+  "validation_meetings": 1376,
+  "validation_turns": 18509,
+  "fallback_turns": 15811,
+  "train_meetings": 9780,
+  "train_turns": 131538,
+  "logs_without_meetings": 1258,
+  "test_meetings": 1018,
+  "test_turns": 14170
+}

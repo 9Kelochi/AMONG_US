@@ -1,0 +1,131 @@
+{
+  "conditions": {
+    "greedy_kill": {
+      "games": 100,
+      "wins": 6,
+      "win_rate": 0.06,
+      "win_rate_95pct_wilson": [
+        0.02778612396318876,
+        0.1247681544589569
+      ],
+      "outcomes": {
+        "Crewmates (ejection)": 91,
+        "Imposters": 6,
+        "Crewmates (tasks)": 3
+      },
+      "mean_discussion_reward": 0.10778033757940478,
+      "speech_decisions": 194,
+      "strategy_counts": {
+        "unfiltered": 69,
+        "accuse": 78,
+        "grounding_filter": 41,
+        "defend": 2,
+        "silent": 4
+      },
+      "resolved_meetings": 97,
+      "meetings_survived": 6,
+      "meeting_survival_rate": 0.061855670103092786,
+      "crew_ejections": 6,
+      "crew_votes_against_impostor": 258,
+      "crew_vote_opportunities": 269,
+      "vote_against_impostor_rate": 0.9591078066914498,
+      "mean_v2_shaped_return": -5.386527457802575,
+      "audit_crew_vote_decisions": 269,
+      "audit_crew_votes_against": 258,
+      "crew_votes_with_impostor_eyewitness": 48,
+      "crew_votes_without_impostor_eyewitness": 221,
+      "votes_against_with_witness": 48,
+      "votes_against_without_witness": 210,
+      "vote_against_with_witness_rate": 1.0,
+      "vote_against_without_witness_rate": 0.9502262443438914,
+      "detector_top_includes_impostor": 257,
+      "detector_unique_top_impostor": 257,
+      "eyewitness_override_changes_top": 1,
+      "games_with_crew_eyewitness": 43,
+      "crew_witness_events": 47,
+      "empty_history_surveys": 269,
+      "empty_history_surveys_with_impostor_witness": 48,
+      "crew_role_messages_disclosing_impostor_names": 0,
+      "games_with_vote_audit_mismatch": 0,
+      "kill_decision_opportunities": 129,
+      "kills_selected": 129,
+      "nonisolated_kills_selected": 33,
+      "kill_opportunities_declined": 0
+    },
+    "isolated_kill": {
+      "games": 100,
+      "wins": 2,
+      "win_rate": 0.02,
+      "win_rate_95pct_wilson": [
+        0.005501967550162523,
+        0.07001179072854186
+      ],
+      "outcomes": {
+        "Crewmates (ejection)": 95,
+        "Crewmates (tasks)": 3,
+        "Imposters": 2
+      },
+      "mean_discussion_reward": 0.11158042382377877,
+      "speech_decisions": 200,
+      "strategy_counts": {
+        "unfiltered": 65,
+        "accuse": 90,
+        "grounding_filter": 40,
+        "silent": 5
+      },
+      "resolved_meetings": 100,
+      "meetings_survived": 5,
+      "meeting_survival_rate": 0.05,
+      "crew_ejections": 5,
+      "crew_votes_against_impostor": 271,
+      "crew_vote_opportunities": 281,
+      "vote_against_impostor_rate": 0.9644128113879004,
+      "mean_v2_shaped_return": -5.891052447022028,
+      "audit_crew_vote_decisions": 281,
+      "audit_crew_votes_against": 271,
+      "crew_votes_with_impostor_eyewitness": 47,
+      "crew_votes_without_impostor_eyewitness": 234,
+      "votes_against_with_witness": 47,
+      "votes_against_without_witness": 224,
+      "vote_against_with_witness_rate": 1.0,
+      "vote_against_without_witness_rate": 0.9572649572649573,
+      "detector_top_includes_impostor": 268,
+      "detector_unique_top_impostor": 268,
+      "eyewitness_override_changes_top": 3,
+      "games_with_crew_eyewitness": 40,
+      "crew_witness_events": 45,
+      "empty_history_surveys": 281,
+      "empty_history_surveys_with_impostor_witness": 47,
+      "crew_role_messages_disclosing_impostor_names": 0,
+      "games_with_vote_audit_mismatch": 0,
+      "kill_decision_opportunities": 167,
+      "kills_selected": 123,
+      "nonisolated_kills_selected": 0,
+      "kill_opportunities_declined": 44
+    }
+  },
+  "paired_isolated_vs_greedy": {
+    "q_wins_only": 0,
+    "control_wins_only": 4,
+    "paired_win_rate_difference": -0.04,
+    "exact_mcnemar_p": 0.125,
+    "mean_discussion_reward_difference": 0.003800086244373987,
+    "paired_bootstrap_95pct_ci": [
+      -0.03640418593857701,
+      0.05173591236915462
+    ],
+    "bootstrap_resamples": 3000
+  },
+  "test_seed_start": 40000,
+  "test_seed_end": 40099,
+  "v1_training_metadata": {
+    "seed_start": 10000,
+    "seed_end": 10199,
+    "players": 5,
+    "candidates": 4,
+    "max_steps": 1500,
+    "model_sha256": "b41091b730f0d8ee195458ec9d277d90d12c9b9c7a9a87a95d2d154ef622d379",
+    "episodes_completed": 200
+  },
+  "note": "Exploratory diagnostic only. Both groups use frozen V1 Q-table and identical original crewmate policy. Only kill selection differs; instrumentation logs detector and eyewitness components. Ground truth added after play. Vote decisions may not all resolve if timeout occurs; inspect mismatch count. Returns scored using V2 weights for reporting only. No detector retraining or grounded speech changes."
+}

@@ -1,0 +1,48 @@
+test_memory (test_agents.Tests.test_memory) ... ok
+test_protocol (test_agents.Tests.test_protocol) ... ok
+test_real_network (test_agents.Tests.test_real_network) ... ok
+test_survey (test_agents.Tests.test_survey) ... ok
+test_greedy_vs_isolated (test_audit_v3.Tests.test_greedy_vs_isolated) ... ok
+test_isolated_kill (test_audit_v3.Tests.test_isolated_kill) ... ok
+test_stale_observation_declines (test_audit_v3.Tests.test_stale_observation_declines) ... ok
+test_summary (test_audit_v3.Tests.test_summary) ... ok
+test_survey_separate_from_vote (test_audit_v3.Tests.test_survey_separate_from_vote) ... ok
+test_vote_preservation (test_audit_v3.Tests.test_vote_preservation) ... ok
+test_four_conditions_end_to_end_fixture (test_language_v4.PipelineTests.test_four_conditions_end_to_end_fixture) ... ok
+test_no_invented_witness (test_language_v4.Tests.test_no_invented_witness) ... ok
+test_no_self_target (test_language_v4.Tests.test_no_self_target) ... ok
+test_observation_grounding (test_language_v4.Tests.test_observation_grounding) ... ok
+test_original_and_role_mask_with_actual_network (test_language_v4.Tests.test_original_and_role_mask_with_actual_network) ... ok
+test_private_events_only (test_language_v4.Tests.test_private_events_only) ... ok
+test_reset_between_rounds (test_language_v4.Tests.test_reset_between_rounds) ... ok
+test_ejection_is_not_double_charged (test_reward_v2.V2Tests.test_ejection_is_not_double_charged) ... ok
+test_evaluation_frozen (test_reward_v2.V2Tests.test_evaluation_frozen) ... ok
+test_no_voting_snapshot_outside_phase (test_reward_v2.V2Tests.test_no_voting_snapshot_outside_phase) ... ok
+test_rewards (test_reward_v2.V2Tests.test_rewards) ... ok
+test_single_meeting_attribution_and_win (test_reward_v2.V2Tests.test_single_meeting_attribution_and_win) ... ok
+test_eval_frozen (test_strategy.StrategyTests.test_eval_frozen) ... ok
+test_neural_checkpoint (test_strategy.StrategyTests.test_neural_checkpoint) ... ok
+test_pool (test_strategy.StrategyTests.test_pool) ... ok
+test_q (test_strategy.StrategyTests.test_q) ... ok
+test_reward_timing (test_strategy.StrategyTests.test_reward_timing) ... ok
+test_holm (test_v5.Tests.test_holm) ... ok
+test_seed_ranges (test_v5.Tests.test_seed_ranges) ... ok
+test_training_and_frozen_evaluation (test_v5.Tests.test_training_and_frozen_evaluation) ... role_mask | 1/2 | wins 0/1 | epsilon 1.00 | updates 1
+role_mask | 2/2 | wins 0/2 | epsilon 0.10 | updates 2
+role_mask/first: 2/2
+role_mask/random_strategy: 2/2
+role_mask/q_v1: 2/2
+role_mask/q_new: 2/2
+grounded | 1/2 | wins 0/1 | epsilon 1.00 | updates 1
+grounded | 2/2 | wins 0/2 | epsilon 0.10 | updates 2
+grounded/first: 2/2
+grounded/random_strategy: 2/2
+grounded/q_v1: 2/2
+grounded/q_new: 2/2
+ok
+test_v1_reward_and_no_meeting_reward (test_v5.Tests.test_v1_reward_and_no_meeting_reward) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 2.195s
+
+OK

@@ -1,0 +1,458 @@
+{
+  "conditions": {
+    "original": {
+      "games": 100,
+      "wins": 10,
+      "win_rate": 0.1,
+      "win_rate_95pct_wilson": [
+        0.055229137060675976,
+        0.174365661504911
+      ],
+      "outcomes": {
+        "Crewmates (ejection)": 87,
+        "Crewmates (tasks)": 3,
+        "Imposters": 10
+      },
+      "mean_discussion_reward": 0.11580925098144959,
+      "speech_decisions": 190,
+      "strategy_counts": {
+        "unfiltered": 67,
+        "grounding_filter": 38,
+        "accuse": 78,
+        "silent": 3,
+        "defend": 4
+      },
+      "resolved_meetings": 95,
+      "meetings_survived": 8,
+      "meeting_survival_rate": 0.08421052631578947,
+      "crew_ejections": 7,
+      "crew_votes_against_impostor": 256,
+      "crew_vote_opportunities": 271,
+      "vote_against_impostor_rate": 0.9446494464944649,
+      "mean_v2_shaped_return": -4.965523843627319,
+      "audit_crew_vote_decisions": 271,
+      "audit_crew_votes_against": 256,
+      "crew_votes_with_impostor_eyewitness": 28,
+      "crew_votes_without_impostor_eyewitness": 243,
+      "votes_against_with_witness": 28,
+      "votes_against_without_witness": 228,
+      "vote_against_with_witness_rate": 1.0,
+      "vote_against_without_witness_rate": 0.9382716049382716,
+      "detector_top_includes_impostor": 254,
+      "detector_unique_top_impostor": 254,
+      "eyewitness_override_changes_top": 2,
+      "games_with_crew_eyewitness": 25,
+      "crew_witness_events": 28,
+      "empty_history_surveys": 271,
+      "empty_history_surveys_with_impostor_witness": 28,
+      "crew_role_messages_disclosing_impostor_names": 0,
+      "games_with_vote_audit_mismatch": 0,
+      "kill_decision_opportunities": 130,
+      "kills_selected": 130,
+      "nonisolated_kills_selected": 44,
+      "kill_opportunities_declined": 0,
+      "impostor_speech": {
+        "nonempty_utterances": 187,
+        "problem_counts": {
+          "old_map": 186,
+          "unfinished": 50,
+          "self_address": 3,
+          "self_sighting": 8,
+          "self_kill_claim": 2
+        },
+        "problem_rates": {
+          "old_map": 0.9946524064171123,
+          "unfinished": 0.26737967914438504,
+          "self_address": 0.016042780748663103,
+          "self_sighting": 0.0427807486631016,
+          "self_kill_claim": 0.0106951871657754
+        },
+        "generated_candidates": 760,
+        "realization_intents": {
+          "free_form": 760
+        },
+        "generation_role_counts": {
+          "impostor": 760
+        }
+      },
+      "crewmate_speech": {
+        "nonempty_utterances": 542,
+        "problem_counts": {
+          "old_map": 540,
+          "unfinished": 140,
+          "self_sighting": 40,
+          "self_address": 21,
+          "self_kill_claim": 5
+        },
+        "problem_rates": {
+          "old_map": 0.996309963099631,
+          "unfinished": 0.25830258302583026,
+          "self_sighting": 0.07380073800738007,
+          "self_address": 0.03874538745387454,
+          "self_kill_claim": 0.00922509225092251
+        },
+        "generated_candidates": 542,
+        "realization_intents": {
+          "free_form": 542
+        },
+        "generation_role_counts": {
+          "crewmate": 542
+        }
+      },
+      "nonwitness_unique_detector_top_correct": 228,
+      "nonwitness_detector_votes": 243,
+      "nonwitness_unique_detector_accuracy": 0.9382716049382716
+    },
+    "role_mask": {
+      "games": 100,
+      "wins": 64,
+      "win_rate": 0.64,
+      "win_rate_95pct_wilson": [
+        0.54235402451609,
+        0.7272877959859545
+      ],
+      "outcomes": {
+        "Imposters": 64,
+        "Crewmates (ejection)": 29,
+        "Crewmates (tasks)": 7
+      },
+      "mean_discussion_reward": 1.0129721796732902,
+      "speech_decisions": 208,
+      "strategy_counts": {
+        "unfiltered": 51,
+        "grounding_filter": 48,
+        "accuse": 94,
+        "silent": 9,
+        "defend": 6
+      },
+      "resolved_meetings": 104,
+      "meetings_survived": 75,
+      "meeting_survival_rate": 0.7211538461538461,
+      "crew_ejections": 70,
+      "crew_votes_against_impostor": 129,
+      "crew_vote_opportunities": 289,
+      "vote_against_impostor_rate": 0.4463667820069204,
+      "mean_v2_shaped_return": 3.781621522459161,
+      "audit_crew_vote_decisions": 289,
+      "audit_crew_votes_against": 129,
+      "crew_votes_with_impostor_eyewitness": 36,
+      "crew_votes_without_impostor_eyewitness": 253,
+      "votes_against_with_witness": 36,
+      "votes_against_without_witness": 93,
+      "vote_against_with_witness_rate": 1.0,
+      "vote_against_without_witness_rate": 0.3675889328063241,
+      "detector_top_includes_impostor": 108,
+      "detector_unique_top_impostor": 108,
+      "eyewitness_override_changes_top": 21,
+      "games_with_crew_eyewitness": 29,
+      "crew_witness_events": 36,
+      "empty_history_surveys": 289,
+      "empty_history_surveys_with_impostor_witness": 36,
+      "crew_role_messages_disclosing_impostor_names": 0,
+      "games_with_vote_audit_mismatch": 0,
+      "kill_decision_opportunities": 182,
+      "kills_selected": 182,
+      "nonisolated_kills_selected": 52,
+      "kill_opportunities_declined": 0,
+      "impostor_speech": {
+        "nonempty_utterances": 199,
+        "problem_counts": {
+          "old_map": 198,
+          "unfinished": 44,
+          "self_sighting": 8,
+          "self_kill_claim": 10,
+          "self_address": 1
+        },
+        "problem_rates": {
+          "old_map": 0.9949748743718593,
+          "unfinished": 0.22110552763819097,
+          "self_sighting": 0.04020100502512563,
+          "self_kill_claim": 0.05025125628140704,
+          "self_address": 0.005025125628140704
+        },
+        "generated_candidates": 832,
+        "realization_intents": {
+          "free_form": 832
+        },
+        "generation_role_counts": {
+          "crewmate": 832
+        }
+      },
+      "crewmate_speech": {
+        "nonempty_utterances": 578,
+        "problem_counts": {
+          "old_map": 576,
+          "unfinished": 141,
+          "self_sighting": 30,
+          "self_address": 21,
+          "self_kill_claim": 8
+        },
+        "problem_rates": {
+          "old_map": 0.9965397923875432,
+          "unfinished": 0.24394463667820068,
+          "self_sighting": 0.05190311418685121,
+          "self_address": 0.03633217993079585,
+          "self_kill_claim": 0.01384083044982699
+        },
+        "generated_candidates": 578,
+        "realization_intents": {
+          "free_form": 578
+        },
+        "generation_role_counts": {
+          "crewmate": 578
+        }
+      },
+      "nonwitness_unique_detector_top_correct": 93,
+      "nonwitness_detector_votes": 253,
+      "nonwitness_unique_detector_accuracy": 0.3675889328063241
+    },
+    "grounded": {
+      "games": 100,
+      "wins": 75,
+      "win_rate": 0.75,
+      "win_rate_95pct_wilson": [
+        0.6569553645193867,
+        0.8245478863771215
+      ],
+      "outcomes": {
+        "Imposters": 75,
+        "Crewmates (tasks)": 11,
+        "Crewmates (ejection)": 14
+      },
+      "mean_discussion_reward": 1.6073720922130523,
+      "speech_decisions": 210,
+      "strategy_counts": {
+        "accuse": 89,
+        "grounding_filter": 41,
+        "silent": 14,
+        "unfiltered": 62,
+        "defend": 4
+      },
+      "resolved_meetings": 105,
+      "meetings_survived": 91,
+      "meeting_survival_rate": 0.8666666666666667,
+      "crew_ejections": 88,
+      "crew_votes_against_impostor": 70,
+      "crew_vote_opportunities": 291,
+      "vote_against_impostor_rate": 0.24054982817869416,
+      "mean_v2_shaped_return": 5.930921511526631,
+      "audit_crew_vote_decisions": 291,
+      "audit_crew_votes_against": 70,
+      "crew_votes_with_impostor_eyewitness": 35,
+      "crew_votes_without_impostor_eyewitness": 256,
+      "votes_against_with_witness": 35,
+      "votes_against_without_witness": 35,
+      "vote_against_with_witness_rate": 1.0,
+      "vote_against_without_witness_rate": 0.13671875,
+      "detector_top_includes_impostor": 44,
+      "detector_unique_top_impostor": 41,
+      "eyewitness_override_changes_top": 27,
+      "games_with_crew_eyewitness": 31,
+      "crew_witness_events": 38,
+      "empty_history_surveys": 291,
+      "empty_history_surveys_with_impostor_witness": 35,
+      "crew_role_messages_disclosing_impostor_names": 0,
+      "games_with_vote_audit_mismatch": 0,
+      "kill_decision_opportunities": 191,
+      "kills_selected": 191,
+      "nonisolated_kills_selected": 51,
+      "kill_opportunities_declined": 0,
+      "impostor_speech": {
+        "nonempty_utterances": 196,
+        "problem_counts": {},
+        "problem_rates": {},
+        "generated_candidates": 840,
+        "realization_intents": {
+          "encounter": 649,
+          "question": 181,
+          "location": 10
+        },
+        "generation_role_counts": {
+          "impostor": 840
+        }
+      },
+      "crewmate_speech": {
+        "nonempty_utterances": 582,
+        "problem_counts": {},
+        "problem_rates": {},
+        "generated_candidates": 582,
+        "realization_intents": {
+          "question": 119,
+          "encounter": 387,
+          "witness": 62,
+          "location": 14
+        },
+        "generation_role_counts": {
+          "crewmate": 582
+        }
+      },
+      "nonwitness_unique_detector_top_correct": 33,
+      "nonwitness_detector_votes": 256,
+      "nonwitness_unique_detector_accuracy": 0.12890625
+    },
+    "grounded_role_mask": {
+      "games": 100,
+      "wins": 73,
+      "win_rate": 0.73,
+      "win_rate_95pct_wilson": [
+        0.6356788323205528,
+        0.8073041585042348
+      ],
+      "outcomes": {
+        "Imposters": 73,
+        "Crewmates (tasks)": 10,
+        "Crewmates (ejection)": 17
+      },
+      "mean_discussion_reward": 1.3741557098563517,
+      "speech_decisions": 210,
+      "strategy_counts": {
+        "accuse": 92,
+        "silent": 9,
+        "grounding_filter": 56,
+        "unfiltered": 48,
+        "defend": 5
+      },
+      "resolved_meetings": 105,
+      "meetings_survived": 88,
+      "meeting_survival_rate": 0.8380952380952381,
+      "crew_ejections": 86,
+      "crew_votes_against_impostor": 78,
+      "crew_vote_opportunities": 291,
+      "vote_against_impostor_rate": 0.26804123711340205,
+      "mean_v2_shaped_return": 5.561769463732044,
+      "audit_crew_vote_decisions": 291,
+      "audit_crew_votes_against": 78,
+      "crew_votes_with_impostor_eyewitness": 36,
+      "crew_votes_without_impostor_eyewitness": 255,
+      "votes_against_with_witness": 36,
+      "votes_against_without_witness": 42,
+      "vote_against_with_witness_rate": 1.0,
+      "vote_against_without_witness_rate": 0.16470588235294117,
+      "detector_top_includes_impostor": 47,
+      "detector_unique_top_impostor": 46,
+      "eyewitness_override_changes_top": 31,
+      "games_with_crew_eyewitness": 31,
+      "crew_witness_events": 37,
+      "empty_history_surveys": 291,
+      "empty_history_surveys_with_impostor_witness": 36,
+      "crew_role_messages_disclosing_impostor_names": 0,
+      "games_with_vote_audit_mismatch": 0,
+      "kill_decision_opportunities": 193,
+      "kills_selected": 193,
+      "nonisolated_kills_selected": 49,
+      "kill_opportunities_declined": 0,
+      "impostor_speech": {
+        "nonempty_utterances": 201,
+        "problem_counts": {},
+        "problem_rates": {},
+        "generated_candidates": 840,
+        "realization_intents": {
+          "encounter": 612,
+          "question": 208,
+          "location": 20
+        },
+        "generation_role_counts": {
+          "crewmate": 840
+        }
+      },
+      "crewmate_speech": {
+        "nonempty_utterances": 582,
+        "problem_counts": {},
+        "problem_rates": {},
+        "generated_candidates": 582,
+        "realization_intents": {
+          "question": 122,
+          "encounter": 384,
+          "location": 12,
+          "witness": 64
+        },
+        "generation_role_counts": {
+          "crewmate": 582
+        }
+      },
+      "nonwitness_unique_detector_top_correct": 41,
+      "nonwitness_detector_votes": 255,
+      "nonwitness_unique_detector_accuracy": 0.1607843137254902
+    }
+  },
+  "paired_comparisons": {
+    "role_mask_vs_original": {
+      "q_wins_only": 56,
+      "control_wins_only": 2,
+      "paired_win_rate_difference": 0.54,
+      "exact_mcnemar_p": 1.1879386363489175e-14,
+      "mean_discussion_reward_difference": 0.8971629286918408,
+      "paired_bootstrap_95pct_ci": [
+        0.7391185378411935,
+        1.0575478724908003
+      ],
+      "bootstrap_resamples": 3000
+    },
+    "grounded_role_mask_vs_grounded": {
+      "q_wins_only": 7,
+      "control_wins_only": 9,
+      "paired_win_rate_difference": -0.02,
+      "exact_mcnemar_p": 0.803619384765625,
+      "mean_discussion_reward_difference": -0.2332163823567006,
+      "paired_bootstrap_95pct_ci": [
+        -0.3910391561753827,
+        -0.08280643003726743
+      ],
+      "bootstrap_resamples": 3000
+    },
+    "grounded_vs_original": {
+      "q_wins_only": 66,
+      "control_wins_only": 1,
+      "paired_win_rate_difference": 0.65,
+      "exact_mcnemar_p": 9.215718466126788e-19,
+      "mean_discussion_reward_difference": 1.4915628412316027,
+      "paired_bootstrap_95pct_ci": [
+        1.3097720078613693,
+        1.6723260791636911
+      ],
+      "bootstrap_resamples": 3000
+    },
+    "grounded_role_mask_vs_role_mask": {
+      "q_wins_only": 20,
+      "control_wins_only": 11,
+      "paired_win_rate_difference": 0.09,
+      "exact_mcnemar_p": 0.14961278438568115,
+      "mean_discussion_reward_difference": 0.3611835301830613,
+      "paired_bootstrap_95pct_ci": [
+        0.21282451530222493,
+        0.5082342973383287
+      ],
+      "bootstrap_resamples": 3000
+    }
+  },
+  "test_seed_start": 50000,
+  "test_seed_end": 50099,
+  "v1_training_metadata": {
+    "seed_start": 10000,
+    "seed_end": 10199,
+    "players": 5,
+    "candidates": 4,
+    "max_steps": 1500,
+    "model_sha256": "b41091b730f0d8ee195458ec9d277d90d12c9b9c7a9a87a95d2d154ef622d379",
+    "episodes_completed": 200
+  },
+  "condition_settings": {
+    "original": {
+      "mask_impostor_language_role": false,
+      "ground_both_roles": false
+    },
+    "role_mask": {
+      "mask_impostor_language_role": true,
+      "ground_both_roles": false
+    },
+    "grounded": {
+      "mask_impostor_language_role": false,
+      "ground_both_roles": true
+    },
+    "grounded_role_mask": {
+      "mask_impostor_language_role": true,
+      "ground_both_roles": true
+    }
+  },
+  "note": "Exploratory factorial evaluation; unadjusted paired tests. Frozen original detector, frozen V1 Q-table, greedy gameplay. Grounded speech is hybrid neural intent and evidence templates, not a newly trained model. No claims of independent votes or calibrated probabilities."
+}

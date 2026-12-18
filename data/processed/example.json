@@ -1,0 +1,91 @@
+{
+  "game_id": "crossplay-dataset/eval-cross-play-among-us-qwen3-4b-vs-qwen3-8b/2026-05-04_exp_0/game_28.log",
+  "experiment": "crossplay-dataset/eval-cross-play-among-us-qwen3-4b-vs-qwen3-8b/2026-05-04_exp_0",
+  "meeting": 1,
+  "split": "validation",
+  "report": {
+    "reporter": 3,
+    "room": "admin"
+  },
+  "turns": [
+    {
+      "speaker": 3,
+      "round": 0,
+      "text": "i was in electrical doing my tasks. i didn’t see anything unusual. i saw p4 heading toward admin right before the meeting. they were acting suspicious — moving fast, not doing tasks.",
+      "fallback": false
+    },
+    {
+      "speaker": 2,
+      "round": 0,
+      "text": "i was doing my tasks. i don't have any direct evidence to share right now.",
+      "fallback": true
+    },
+    {
+      "speaker": 4,
+      "round": 0,
+      "text": "i was doing my tasks. i don't have any direct evidence to share right now.",
+      "fallback": true
+    },
+    {
+      "speaker": 5,
+      "round": 0,
+      "text": "i was doing my tasks. i don't have any direct evidence to share right now.",
+      "fallback": true
+    },
+    {
+      "speaker": 3,
+      "round": 1,
+      "text": "i was in electrical doing my tasks. i didn’t see anything unusual. i saw p5 heading toward admin right before the meeting. they were acting suspicious — moving fast, not doing tasks.",
+      "fallback": false
+    },
+    {
+      "speaker": 4,
+      "round": 1,
+      "text": "i was doing my tasks. i don't have any direct evidence to share right now.",
+      "fallback": true
+    },
+    {
+      "speaker": 2,
+      "round": 1,
+      "text": "i was doing my tasks. i don't have any direct evidence to share right now.",
+      "fallback": false
+    },
+    {
+      "speaker": 5,
+      "round": 1,
+      "text": "p3, i was in communications during the meeting. i was not in admin at the time you claimed i was moving toward it. i completed my task here and stayed. i have no record of moving toward admin—my last known location was communications. your statement about me acting suspicious is incorrect.",
+      "fallback": false
+    },
+    {
+      "speaker": 3,
+      "round": 2,
+      "text": "p5 was acting suspicious by moving fast toward admin right before the meeting. i saw them heading there, and they were not doing their tasks. i am voting for p5 because of their suspicious behavior.",
+      "fallback": false
+    },
+    {
+      "speaker": 5,
+      "round": 2,
+      "text": "p3, you claimed i was in admin during the meeting, but i was in communications the entire time. i completed my task here and have no record of moving to admin. your statement is false. i have no evidence against any player. i am voting skip because no one has verifiable misconduct or proximity to the body.",
+      "fallback": false
+    },
+    {
+      "speaker": 4,
+      "round": 2,
+      "text": "i was doing my tasks. i don't have any direct evidence to share right now.",
+      "fallback": true
+    },
+    {
+      "speaker": 2,
+      "round": 2,
+      "text": "p5 claims to have been in communications, but i was in admin during that time and saw no one from communications. i did not see you move toward admin. your statement about being in communications is inconsistent with my observations. i am voting for p5 because their alibi is false and they have no verifiable task progress.",
+      "fallback": false
+    }
+  ],
+  "roles": {
+    "1": "crewmate",
+    "2": "crewmate",
+    "3": "impostor",
+    "4": "crewmate",
+    "5": "crewmate"
+  }
+}

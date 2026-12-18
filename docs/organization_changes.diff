@@ -1,0 +1,188 @@
+--- evaluate_v4.py
++++ src/evaluate_v4.py
+@@ -60,7 +60,7 @@
+ def main():
+     p=argparse.ArgumentParser(description=__doc__)
+     p.add_argument('--games',type=int,default=100);p.add_argument('--seed',type=int,default=50000)
+-    p.add_argument('--out',type=Path,default=ROOT/'rl_evaluation_v4')
++    p.add_argument('--out',type=Path,default=ROOT/'runs/v4_evaluation')
+     p.add_argument('--model',type=Path,default=ROOT/'models/agent.pt');p.add_argument('--q',type=Path,default=ROOT/'models/strategy_q.json')
+     p.add_argument('--device',choices=['auto','cpu','cuda'],default='auto');a=p.parse_args()
+     if a.games<1 or a.seed<0:p.error('Positive games and nonnegative seed required')
+--- train_rl_v5.py
++++ src/train_rl_v5.py
+@@ -102,7 +102,7 @@
+     p=argparse.ArgumentParser(description=__doc__)
+     p.add_argument('--episodes',type=int,default=1000);p.add_argument('--seed',type=int,default=60000)
+     p.add_argument('--architecture',choices=['both',*ARCHITECTURES],default='both')
+-    p.add_argument('--out',type=Path,default=ROOT/'rl_training_v5')
++    p.add_argument('--out',type=Path,default=ROOT/'runs/v5_training')
+     p.add_argument('--model',type=Path,default=ROOT/'models/agent.pt')
+     p.add_argument('--q-v1',type=Path,default=ROOT/'models/strategy_q.json')
+     p.add_argument('--device',choices=['auto','cpu','cuda'],default='auto')
+--- evaluate_v5.py
++++ src/evaluate_v5.py
+@@ -52,8 +52,8 @@
+     p=argparse.ArgumentParser(description=__doc__)
+     p.add_argument('--games',type=int,default=300);p.add_argument('--seed',type=int,default=70000)
+     p.add_argument('--architecture',choices=['both',*ARCHITECTURES],default='both')
+-    p.add_argument('--training',type=Path,default=ROOT/'rl_training_v5')
+-    p.add_argument('--out',type=Path,default=ROOT/'rl_evaluation_v5')
++    p.add_argument('--training',type=Path,default=ROOT/'results/v5/training')
++    p.add_argument('--out',type=Path,default=ROOT/'runs/v5_evaluation')
+     p.add_argument('--model',type=Path,default=ROOT/'models/agent.pt')
+     p.add_argument('--q-v1',type=Path,default=ROOT/'models/strategy_q.json')
+     p.add_argument('--device',choices=['auto','cpu','cuda'],default='auto');a=p.parse_args()
+--- prepare.py
++++ src/prepare.py
+@@ -2,7 +2,7 @@
+ import argparse, hashlib, json, random, re
+ from collections import Counter
+ from pathlib import Path
+-ROOT = Path(__file__).resolve().parent
++ROOT = Path(__file__).resolve().parent.parent
+ NAME = r'Player\s+(\d+)\s*:\s*([\w-]+)'
+ INIT = re.compile(r'Initializing player\s+'+NAME+r'\s+with identity\s+(Crewmate|Impostor)\b', re.I)
+ SPEAKER = re.compile(r'\[(?:SPEECH SCORE|SPEECH FALLBACK|COT)\]\s*'+NAME, re.I)
+@@ -99,4 +99,4 @@
+         for line in f: yield json.loads(line)
+ 
+ if __name__=='__main__':
+-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--data',type=Path,default=ROOT/'dataset/AmongUs-X'); p.add_argument('--out',type=Path,default=ROOT/'processed'); p.add_argument('--limit',type=int); p.add_argument('--selfplay-only',action='store_true'); a=p.parse_args(); prepare(a.data,a.out,a.limit,a.selfplay_only)
++    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--data',type=Path,default=ROOT/'data/raw/AmongUs-X'); p.add_argument('--out',type=Path,default=ROOT/'runs/processed'); p.add_argument('--limit',type=int); p.add_argument('--selfplay-only',action='store_true'); a=p.parse_args(); prepare(a.data,a.out,a.limit,a.selfplay_only)
+--- rl_game.py
++++ src/rl_game.py
+@@ -3,7 +3,7 @@
+ from pathlib import Path
+ from agents.policy import Agent, LocalModel
+ from agents.strategy import StrategyAgent
+-ROOT=Path(__file__).resolve().parent
++ROOT=Path(__file__).resolve().parent.parent
+ 
+ def load_engine():
+     for folder in (ROOT/'opensource',ROOT/'SocialDeductionLLM/src',ROOT/'src',ROOT):
+--- evaluate.py
++++ src/evaluate.py
+@@ -24,7 +24,7 @@
+     return {'q_wins_only':gained,'control_wins_only':lost,'paired_win_rate_difference':(gained-lost)/len(aa),'exact_mcnemar_p':p}
+ 
+ def main():
+-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--games',type=int,default=100);p.add_argument('--seed',type=int,default=20000);p.add_argument('--model',type=Path,default=ROOT/'models/agent.pt');p.add_argument('--q',type=Path,default=ROOT/'models/strategy_q.json');p.add_argument('--out',type=Path,default=ROOT/'rl_evaluation');p.add_argument('--device',choices=['auto','cpu','cuda'],default='auto');a=p.parse_args()
++    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--games',type=int,default=100);p.add_argument('--seed',type=int,default=20000);p.add_argument('--model',type=Path,default=ROOT/'models/agent.pt');p.add_argument('--q',type=Path,default=ROOT/'models/strategy_q.json');p.add_argument('--out',type=Path,default=ROOT/'runs/v1_evaluation');p.add_argument('--device',choices=['auto','cpu','cuda'],default='auto');a=p.parse_args()
+     if a.games<1 or a.seed<0:p.error('Invalid counts or seed')
+     q=QLearner.load(a.q);m=q.metadata
+     if a.seed<=m['seed_end'] and a.seed+a.games-1>=m['seed_start']:p.error('Evaluation seeds overlap training seeds')
+--- train_rl.py
++++ src/train_rl.py
+@@ -8,7 +8,7 @@
+     with Path(path).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest() if hasattr(hashlib,'file_digest') else hashlib.sha256(f.read()).hexdigest()
+ 
+ def main():
+-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--episodes',type=int,default=200);p.add_argument('--seed',type=int,default=10000);p.add_argument('--model',type=Path,default=ROOT/'models/agent.pt');p.add_argument('--out',type=Path,default=ROOT/'models/strategy_q.json');p.add_argument('--log',type=Path,default=ROOT/'rl_training.jsonl');p.add_argument('--device',choices=['auto','cpu','cuda'],default='auto');p.add_argument('--players',type=int,choices=range(4,8),default=5);p.add_argument('--candidates',type=int,default=4);p.add_argument('--max-steps',type=int,default=1500);p.add_argument('--alpha',type=float,default=.2);p.add_argument('--gamma',type=float,default=.9);p.add_argument('--overwrite',action='store_true');a=p.parse_args()
++    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--episodes',type=int,default=200);p.add_argument('--seed',type=int,default=10000);p.add_argument('--model',type=Path,default=ROOT/'models/agent.pt');p.add_argument('--out',type=Path,default=ROOT/'runs/v1/strategy_q.json');p.add_argument('--log',type=Path,default=ROOT/'runs/v1/training.jsonl');p.add_argument('--device',choices=['auto','cpu','cuda'],default='auto');p.add_argument('--players',type=int,choices=range(4,8),default=5);p.add_argument('--candidates',type=int,default=4);p.add_argument('--max-steps',type=int,default=1500);p.add_argument('--alpha',type=float,default=.2);p.add_argument('--gamma',type=float,default=.9);p.add_argument('--overwrite',action='store_true');a=p.parse_args()
+     if min(a.episodes,a.candidates,a.max_steps)<1 or a.seed<0:p.error('Positive counts and nonnegative seed required')
+     if a.out.resolve()==a.log.resolve() or a.out.resolve()==a.model.resolve() or a.log.resolve()==a.model.resolve():p.error('Output, log and neural model must be different files')
+     if not a.overwrite and (a.out.exists() or a.log.exists()):p.error('Output exists; choose new --out/--log or explicitly use --overwrite')
+--- demo_gameplay.py
++++ src/demo_gameplay.py
+@@ -112,12 +112,12 @@
+     p.add_argument('--device',choices=['auto','cpu','cuda'],default='auto')
+     p.add_argument('--model',type=Path,default=ROOT/'models/agent.pt')
+     p.add_argument('--q-v1',type=Path,default=ROOT/'models/strategy_q.json')
+-    p.add_argument('--training',type=Path,default=ROOT/'rl_training_v5')
+-    p.add_argument('--out',type=Path,help='HTML replay output; defaults to demo_replays/<architecture>_<policy>_<seed>.html')
++    p.add_argument('--training',type=Path,default=ROOT/'results/v5/training')
++    p.add_argument('--out',type=Path,help='HTML replay output; defaults to runs/demo_replays/<architecture>_<policy>_<seed>.html')
+     p.add_argument('--no-open',action='store_true',help='Save replay without opening the browser')
+     a=p.parse_args()
+     if a.seed<0:p.error('Seed must be nonnegative')
+-    out=a.out or ROOT/'demo_replays'/f'{a.architecture}_{a.policy}_{a.seed}.html'
++    out=a.out or ROOT/'runs/demo_replays'/f'{a.architecture}_{a.policy}_{a.seed}.html'
+     if out.suffix.lower()!='.html':p.error('Output must be an .html file')
+     if out.exists():p.error('Replay exists; open it directly or choose a new --out')
+     reference=QLearner.load(a.q_v1);h=digest(a.model)
+@@ -130,7 +130,7 @@
+     row=simulate(rec.factory,model,q,a.seed,settings,a.architecture,a.policy)
+     if before!=frozen_snapshot(q) or h!=digest(a.model):raise RuntimeError('Demo changed the checkpoint')
+     payload=rec.payload(row,q,a.architecture,a.policy)
+-    html=render(payload,(ROOT/'demo_viewer.html').read_text(encoding='utf8'))
++    html=render(payload,(ROOT/'src/demo_viewer.html').read_text(encoding='utf8'))
+     out.parent.mkdir(parents=True,exist_ok=True)
+     with out.open('x',encoding='utf8') as f:f.write(html)
+     print(f"Outcome: {row['outcome']} | {row['steps']} engine steps | {row['utterances']} nonempty statements")
+--- train_rl_v2.py
++++ src/train_rl_v2.py
+@@ -9,10 +9,10 @@
+     with Path(path).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest() if hasattr(hashlib,'file_digest') else hashlib.sha256(f.read()).hexdigest()
+ 
+ def main():
+-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--episodes',type=int,default=200);p.add_argument('--seed',type=int,default=10000);p.add_argument('--model',type=Path,default=ROOT/'models/agent.pt');p.add_argument('--out',type=Path,default=ROOT/'models/strategy_q_v2.json');p.add_argument('--log',type=Path,default=ROOT/'rl_training_v2.jsonl');p.add_argument('--device',choices=['auto','cpu','cuda'],default='auto');p.add_argument('--players',type=int,choices=range(4,8),default=5);p.add_argument('--candidates',type=int,default=4);p.add_argument('--max-steps',type=int,default=1500);p.add_argument('--alpha',type=float,default=.2);p.add_argument('--gamma',type=float,default=.9);p.add_argument('--overwrite',action='store_true');a=p.parse_args()
++    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--episodes',type=int,default=200);p.add_argument('--seed',type=int,default=10000);p.add_argument('--model',type=Path,default=ROOT/'models/agent.pt');p.add_argument('--out',type=Path,default=ROOT/'runs/v2/strategy_q.json');p.add_argument('--log',type=Path,default=ROOT/'runs/v2/training.jsonl');p.add_argument('--device',choices=['auto','cpu','cuda'],default='auto');p.add_argument('--players',type=int,choices=range(4,8),default=5);p.add_argument('--candidates',type=int,default=4);p.add_argument('--max-steps',type=int,default=1500);p.add_argument('--alpha',type=float,default=.2);p.add_argument('--gamma',type=float,default=.9);p.add_argument('--overwrite',action='store_true');a=p.parse_args()
+     if min(a.episodes,a.candidates,a.max_steps)<1 or a.seed<0:p.error('Positive counts and nonnegative seed required')
+     if a.out.resolve()==a.log.resolve() or a.out.resolve()==a.model.resolve() or a.log.resolve()==a.model.resolve():p.error('Output, log and neural model must be different files')
+-    if a.out.resolve()==(ROOT/'models/strategy_q.json').resolve() or a.log.resolve()==(ROOT/'rl_training.jsonl').resolve():p.error('V1 outputs are protected; use V2 filenames')
++    if a.out.resolve()==(ROOT/'models/strategy_q.json').resolve() or a.log.resolve()==(ROOT/'results/v1/training.jsonl').resolve():p.error('V1 outputs are protected; use V2 filenames')
+     if not a.overwrite and (a.out.exists() or a.log.exists()):p.error('Output exists; choose new --out/--log or explicitly use --overwrite')
+     engine=load_engine();model=LocalModel(a.model,a.device);q=QLearner(a.alpha,a.gamma);wins=0;turns=0
+     a.log.parent.mkdir(parents=True,exist_ok=True)
+--- train.py
++++ src/train.py
+@@ -86,4 +86,4 @@
+     print('Held-out test:',json.dumps(te,indent=2)); print('Saved:',a.out/'agent.pt')
+ 
+ if __name__=='__main__':
+-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--data',type=Path,default=ROOT/'processed/meetings.jsonl');p.add_argument('--out',type=Path,default=ROOT/'models');p.add_argument('--epochs',type=int,default=5);p.add_argument('--batch',type=int,default=32);p.add_argument('--vocab',type=int,default=6000);p.add_argument('--embedding',type=int,default=128);p.add_argument('--hidden',type=int,default=192);p.add_argument('--context',type=int,default=320);p.add_argument('--reply',type=int,default=100);p.add_argument('--lr',type=float,default=.001);p.add_argument('--seed',type=int,default=42);p.add_argument('--device',choices=['auto','cuda','cpu'],default='auto');p.add_argument('--max-train',type=int);p.add_argument('--max-eval',type=int);train(p.parse_args())
++    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--data',type=Path,default=ROOT/'data/processed/meetings.jsonl');p.add_argument('--out',type=Path,default=ROOT/'runs/supervised');p.add_argument('--epochs',type=int,default=5);p.add_argument('--batch',type=int,default=32);p.add_argument('--vocab',type=int,default=6000);p.add_argument('--embedding',type=int,default=128);p.add_argument('--hidden',type=int,default=192);p.add_argument('--context',type=int,default=320);p.add_argument('--reply',type=int,default=100);p.add_argument('--lr',type=float,default=.001);p.add_argument('--seed',type=int,default=42);p.add_argument('--device',choices=['auto','cuda','cpu'],default='auto');p.add_argument('--max-train',type=int);p.add_argument('--max-eval',type=int);train(p.parse_args())
+--- diagnose_v3.py
++++ src/diagnose_v3.py
+@@ -87,7 +87,7 @@
+ def main():
+     p=argparse.ArgumentParser(description=__doc__)
+     p.add_argument('--games',type=int,default=30); p.add_argument('--seed',type=int,default=40000)
+-    p.add_argument('--out',type=Path,default=ROOT/'rl_diagnostics_v3')
++    p.add_argument('--out',type=Path,default=ROOT/'runs/v3_diagnostics')
+     p.add_argument('--model',type=Path,default=ROOT/'models/agent.pt')
+     p.add_argument('--q',type=Path,default=ROOT/'models/strategy_q.json')
+     p.add_argument('--device',choices=['auto','cpu','cuda'],default='auto')
+--- run_agents.py
++++ src/run_agents.py
+@@ -2,7 +2,7 @@
+ import argparse, csv, json, random, sys
+ from pathlib import Path
+ from agents.policy import Agent, LocalModel
+-ROOT=Path(__file__).resolve().parent
++ROOT=Path(__file__).resolve().parent.parent
+ 
+ def run_game(env,agents,max_steps=1500,verbose=True):
+     utterances=0; survey_rewards=[0.0]*len(agents);seen=[]
+@@ -27,7 +27,7 @@
+     return {'outcome':{0:'Imposters',1:'Crewmates (ejection)',2:'Crewmates (tasks)',3:'Timeout'}.get(env.win_type,'Unknown') if env.done else 'Timeout','steps':t+1,'utterances':utterances,'impostor_discussion_reward':survey_rewards[0],'transcript':seen}
+ 
+ def main():
+-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--games',type=int,default=1);p.add_argument('--seed',type=int,default=42);p.add_argument('--model',type=Path,default=ROOT/'models/agent.pt');p.add_argument('--mode',choices=['neural','silent','random'],default='neural');p.add_argument('--impostor-mode',choices=['neural','silent','random'],help='Override only the impostor controller for matched comparisons');p.add_argument('--device',choices=['auto','cpu','cuda'],default='auto');p.add_argument('--players',type=int,default=5,choices=range(4,8));p.add_argument('--max-steps',type=int,default=1500);p.add_argument('--quiet',action='store_true');p.add_argument('--out',type=Path,default=ROOT/'agent_results.jsonl');a=p.parse_args()
++    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--games',type=int,default=1);p.add_argument('--seed',type=int,default=42);p.add_argument('--model',type=Path,default=ROOT/'models/agent.pt');p.add_argument('--mode',choices=['neural','silent','random'],default='neural');p.add_argument('--impostor-mode',choices=['neural','silent','random'],help='Override only the impostor controller for matched comparisons');p.add_argument('--device',choices=['auto','cpu','cuda'],default='auto');p.add_argument('--players',type=int,default=5,choices=range(4,8));p.add_argument('--max-steps',type=int,default=1500);p.add_argument('--quiet',action='store_true');p.add_argument('--out',type=Path,default=ROOT/'runs/agent_results.jsonl');a=p.parse_args()
+     if a.games<1 or a.max_steps<1:p.error('counts must be positive')
+     # Support the documented folder, a normal clone, or a root-level copy.
+     for folder in (ROOT/'opensource', ROOT/'SocialDeductionLLM/src', ROOT/'src', ROOT):
+--- evaluate_v2.py
++++ src/evaluate_v2.py
+@@ -46,7 +46,7 @@
+     p.add_argument('--model', type=Path, default=ROOT/'models/agent.pt')
+     p.add_argument('--q-v1', type=Path, default=ROOT/'models/strategy_q.json')
+     p.add_argument('--q-v2', type=Path, default=ROOT/'models/strategy_q_v2.json')
+-    p.add_argument('--out', type=Path, default=ROOT/'rl_evaluation_v2')
++    p.add_argument('--out', type=Path, default=ROOT/'runs/v2_evaluation')
+     p.add_argument('--device', choices=['auto','cpu','cuda'], default='auto')
+     a = p.parse_args()
+     if a.games < 1 or a.seed < 0: p.error('Positive game count and nonnegative seed required')
+--- tests/test_demo.py
++++ src/tests/test_demo.py
+@@ -41,7 +41,7 @@
+                     self.assertEqual(len(data['frames'][-1]['votes']),4);self.assertEqual(data['frames'][-1]['deaths'],[{'name':'Red','kind':'ejected'}]);self.assertEqual(len(data['frames'][-1]['surveys']),4)
+                     imp=[s for f in data['frames'] for s in f['speeches'] if s['role']=='Impostor'];self.assertEqual(len(imp),1);self.assertIn('choices',imp[0]);self.assertEqual(data['frames'][0]['players'][0]['x'],1)
+             if __import__('os').environ.get('DEMO_FIXTURE_HTML'):
+-                out=Path(__import__('os').environ['DEMO_FIXTURE_HTML']);out.write_text(render(data,Path('demo_viewer.html').read_text()),encoding='utf8')
++                out=Path(__import__('os').environ['DEMO_FIXTURE_HTML']);out.write_text(render(data,(Path(__file__).resolve().parents[1]/'demo_viewer.html').read_text(encoding='utf8')),encoding='utf8')
+     def test_html_script_escape(self):
+         html=render({'x':'</script><img src=x>'},'<script>const D=/*__REPLAY_DATA__*/;</script>')
+         self.assertNotIn('<img',html);self.assertEqual(html.count('</script>'),1)

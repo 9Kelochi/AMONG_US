@@ -1,0 +1,20 @@
+{
+  "test": {
+    "examples": 13199,
+    "tokens": 820336,
+    "token_loss": 2.043406837152227,
+    "perplexity": 7.716854533426616,
+    "detector_accuracy": 0.9269641639518146,
+    "detector_balanced_accuracy": 0.9114681229424515,
+    "detector_f1": 0.8788031179280865,
+    "tp": 3495,
+    "tn": 8740,
+    "fp": 451,
+    "fn": 513
+  },
+  "training_examples": 118539,
+  "validation_examples": 16660,
+  "test_examples": 13199,
+  "selection": "lowest validation token loss",
+  "data": "C:\\Users\\10366\\Downloads\\AMONG-US\\processed\\meetings.jsonl"
+}

@@ -1,0 +1,11 @@
+role_mask/first: 2/2
+role_mask/random_strategy: 2/2
+role_mask/q_v1: 2/2
+role_mask/q_new: 2/2
+grounded/first: 2/2
+grounded/random_strategy: 2/2
+grounded/q_v1: 2/2
+grounded/q_new: 2/2
+Saved: runs/verification_v5_eval/summary.json
+role_mask {'first': 100.0, 'random_strategy': 100.0, 'q_v1': 50.0, 'q_new': 50.0}
+grounded {'first': 100.0, 'random_strategy': 100.0, 'q_v1': 100.0, 'q_new': 100.0}

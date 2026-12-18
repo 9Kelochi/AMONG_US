@@ -1,0 +1,2 @@
+PASS: 6300 formal games across 27 runs; all seed sequences, win counts, win rates, mean discussion rewards and checked model metadata agree.
+Neural model SHA-256: b41091b730f0d8ee195458ec9d277d90d12c9b9c7a9a87a95d2d154ef622d379

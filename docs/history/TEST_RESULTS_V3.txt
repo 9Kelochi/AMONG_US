@@ -1,0 +1,4 @@
+Command: python -m unittest discover -s tests -v
+Result: 20 tests passed, including 6 new V3 tests.
+New tests: test_vote_preservation, test_survey_separate_from_vote, test_greedy_vs_isolated, test_isolated_kill, test_stale_observation_declines, test_summary.
+Environment: local CPU, protocol fixtures and small randomly initialized checkpoint. Actual upstream engine and user's checkpoint not run.

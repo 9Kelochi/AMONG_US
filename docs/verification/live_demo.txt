@@ -1,0 +1,3 @@
+Simulating grounded / q_new, seed 71000 on cpu...
+Outcome: Imposters | 104 engine steps | 8 nonempty statements
+Saved: /mnt/data/organize_work/AMONG-US-Final/runs/demo_replays/grounded_q_new_71000.html
